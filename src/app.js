@@ -11,6 +11,7 @@ const app = express();
 // CORS: permitir Vercel y localhost
 app.use(cors({
   origin: [
+    'https://gestion-frontend-flame.vercel.app',   // <-- el correcto
     'https://gestion-frontend-eight.vercel.app',
     'http://localhost:4200'
   ],
