@@ -2,12 +2,10 @@ import mysql from 'mysql2/promise';
 import dotenv from 'dotenv';
 dotenv.config();
 
-// Lee el CA desde la variable de entorno (con \n escapados)
+// Aiven exige SSL. Cargamos el CA desde la variable de entorno DB_SSL_CA
 const ca = process.env.DB_SSL_CA
   ? process.env.DB_SSL_CA.replace(/\\n/g, '\n')
   : undefined;
-
-console.log('🔐 CA cargado:', ca ? 'SÍ (' + ca.length + ' chars)' : 'NO');
 
 export const pool = mysql.createPool({
   host: process.env.DB_HOST || 'localhost',
@@ -24,15 +22,15 @@ export const pool = mysql.createPool({
     : { rejectUnauthorized: false }
 });
 
-// Test al arrancar
+// Test de conexión al arrancar
 (async () => {
   try {
     const conn = await pool.getConnection();
     const [rows] = await conn.query('SELECT COUNT(*) AS total FROM usuarios');
     conn.release();
-    console.log(' MySQL conectado a', process.env.DB_NAME);
-    console.log(' Usuarios en tabla:', rows[0].total);
+    console.log('✅ MySQL conectado a', process.env.DB_NAME);
+    console.log('👥 Usuarios en tabla:', rows[0].total);
   } catch (err) {
-    console.error(' Error MySQL:', err.code, '|', err.message);
+    console.error('❌ Error MySQL:', err.code, '|', err.message);
   }
 })();
