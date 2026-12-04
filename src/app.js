@@ -13,7 +13,7 @@ app.set('trust proxy', 1);
 app.use(cors({
   origin: [
     'https://gestion-frontend-flame.vercel.app',
-    'https://gestion-frontend-eight.vercel.app',
+    'https://gestion-frontend-gamma.vercel.app',
     'http://localhost:4200'
   ],
   credentials: true
