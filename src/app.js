@@ -12,9 +12,9 @@ app.set('trust proxy', 1);
 
 app.use(cors({
   origin: [
-    'https://gestion-frontend-ten.vercel.app',      // 👈 NUEVO (el actual)
+    'https://gestion-frontend-ten.vercel.app',     
     'https://gestion-frontend-flame.vercel.app',    // anterior
-    'https://gestion-frontend-eight.vercel.app',    // anterior
+    'https://gestion-frontend-gamma.vercel.app',    // anterior
     'https://gestion-frontend.vercel.app',          // por si acaso
     'http://localhost:4200'
   ],
