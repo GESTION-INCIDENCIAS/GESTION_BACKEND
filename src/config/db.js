@@ -29,9 +29,9 @@ export const pool = mysql.createPool({
     const conn = await pool.getConnection();
     const [rows] = await conn.query('SELECT COUNT(*) AS total FROM usuarios');
     conn.release();
-    console.log('✅ MySQL conectado a', process.env.DB_NAME);
-    console.log('👥 Usuarios en tabla:', rows[0].total);
+    console.log(' MySQL conectado a', process.env.DB_NAME);
+    console.log(' Usuarios en tabla:', rows[0].total);
   } catch (err) {
-    console.error('❌ Error MySQL:', err.code, '|', err.message);
+    console.error('Error MySQL:', err.code, '|', err.message);
   }
 })();
