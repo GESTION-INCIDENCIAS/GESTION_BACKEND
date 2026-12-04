@@ -12,8 +12,8 @@ const registrarAuditoria = async (email, req, exito, motivo = null) => {
        VALUES (?, ?, ?, ?, ?)`,
       [
         email,
-        req.ip || null,
-        (req.headers['user-agent'] || '').slice(0, 255),
+        (req.ip || req.socket?.remoteAddress || '0.0.0.0').slice(0, 60),
+        (req.headers['user-agent'] || '').slice(0, 500) || null,
         exito ? 1 : 0,
         motivo,
       ]
@@ -86,10 +86,15 @@ export const login = async (req, res) => {
     );
     await registrarAuditoria(email, req, true, null);
 
+    console.log('JWT_SECRET definido:', !!process.env.JWT_SECRET);
+
+    const expiresIn =
+      process.env.JWT_EXPIRES_IN || process.env.JWT_EXPIRES || '8h';
+
     const token = jwt.sign(
       { id: user.id, email: user.email, rol: user.rol, nombre: user.nombre },
       process.env.JWT_SECRET,
-      { expiresIn: process.env.JWT_EXPIRES || '8h' }
+      { expiresIn }
     );
 
     res.json({
@@ -102,8 +107,14 @@ export const login = async (req, res) => {
       },
     });
   } catch (e) {
-    console.error('Error en login:', e);
-    res.status(500).json({ message: 'Error interno del servidor' });
+    console.error('LOGIN ERROR:', e.message);
+    console.error('Stack:', e.stack);
+    console.error('Code:', e.code);
+    res.status(500).json({
+      message: 'Error interno del servidor',
+      detalle: e.message,
+      codigo: e.code || null,
+    });
   }
 };
 
@@ -118,6 +129,7 @@ export const me = async (req, res) => {
     }
     res.json(rows[0]);
   } catch (e) {
+    console.error('ME ERROR:', e.message);
     res.status(500).json({ message: 'Error interno del servidor' });
   }
 };
